@@ -6,7 +6,7 @@ import { Metadata } from 'next';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Your Name | Portfolio',
+  title: 'Rajasekaran Karthik | Portfolio',
   description: 'Computer Engineering student and developer portfolio',
 };
 

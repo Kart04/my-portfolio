@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import ParticleBackground from '@/components/ParticleBackground';
-import { FaLinkedin, FaGithub, FaBehance } from 'react-icons/fa';
+import { FaLinkedin, FaGithub } from 'react-icons/fa';
 
 export default function Home() {
   return (
@@ -13,7 +13,7 @@ export default function Home() {
         <div className="flex flex-col justify-center w-full lg:w-1/2 pt-20 lg:pt-0">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
             Hi,<br />
-            I'm <span className="text-red-600">Rajasekaran Karthik</span><br />
+            I&apos;m <span className="text-red-600">Rajasekaran Karthik</span><br />
             NUS Computer Engineer
           </h1>
           
@@ -28,7 +28,7 @@ export default function Home() {
                className="text-white hover:text-red-600 transition duration-300">
               <FaLinkedin size={28} />
             </a>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+            <a href="https://github.com/Kart04" target="_blank" rel="noopener noreferrer"
                className="text-white hover:text-red-600 transition duration-300">
               <FaGithub size={28} />
             </a>
@@ -40,7 +40,7 @@ export default function Home() {
           <div className="relative w-[500px] h-[500px] rounded-3xl overflow-hidden">
             <Image 
               src="/profile.jpg" 
-              alt="Your profile" 
+              alt="Rajasekaran Karthik" 
               fill
               style={{objectFit: "cover"}}
               className="rounded-3xl"
