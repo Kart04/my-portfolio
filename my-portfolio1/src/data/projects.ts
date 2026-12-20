@@ -1,38 +1,71 @@
 export type Project = {
-  id: number;
+  slug: string;
   title: string;
-  description: string;
-  image: string;
+  context: string;
+  summary: string;
+  highlights: string[];
   tags: string[];
+  /** Photo in public/projects/. Leave out to show a placeholder. */
+  image?: string;
 };
 
 export const projects: Project[] = [
   {
-    id: 1,
-    title: "5G Smart Farm Automation System",
-    description:
-      "Built a complete IoT solution using Raspberry Pi, Arduino, and custom PCB designs to automate lighting, climate control, and automation.",
-    image: "/projects/p1.jpg",
-    tags: ["IoT", "Embedded Systems", "PCB Design", "Python"],
+    slug: 'riscv-cpu',
+    title: '5-Stage Pipelined RISC-V CPU on FPGA',
+    context: 'NUS CG3207',
+    summary:
+      'A pipelined RISC-V processor written in Verilog and running at 50 MHz on a Nexys 4 FPGA.',
+    highlights: [
+      'Built a 5-stage pipeline with a hazard unit handling forwarding, stalls and flushes.',
+      'Added multiply/divide, CSRs and a timer interrupt.',
+      'Ran our CRC-32 test 1.91x faster than a nop-padded version of the same program.',
+    ],
+    tags: ['Verilog', 'RISC-V', 'FPGA', 'Nexys 4', 'Computer Architecture'],
   },
   {
-    id: 2,
-    title: "FPGA-Based Signal Processor",
-    description:
-      "Designed and implemented a digital signal processing system on FPGA for real-time audio filtering and analysis.",
-    image: "/projects/pr2.jpg",
-    tags: ["FPGA", "Verilog", "DSP", "Hardware Design"],
+    slug: 'search-and-rescue-robot',
+    title: 'Tele-Operated Search-and-Rescue Robot',
+    context: 'NUS CG2111A',
+    summary:
+      'A remotely driven robot that maps its surroundings with LiDAR and completes a simulated search-and-rescue course.',
+    highlights: [
+      'Mapped the area around the robot with LiDAR and drove it remotely from our computer through the course.',
+      'Programmed the Arduino in C to read sensors and exchange readings and commands with a Raspberry Pi over UART serial.',
+    ],
+    tags: ['C', 'Arduino', 'Raspberry Pi', 'LiDAR', 'UART'],
+    image: '/projects/p3.jpg',
   },
   {
-    id: 3,
-    title: "Search And Rescue",
-    description:
-      "Developed a tele-operated robotic vehicle for simulated search-and-rescue missions, integrating sensors for environmental mapping, object identification, and collision-free navigation within strict time constraints.",
-    image: "/projects/p3.jpg",
-    tags: ["C", "ATMega2560", "UART", "Lidar", "TLS", "RPI"],
+    slug: '5g-surveillance-ev',
+    title: '5G-Enabled Autonomous Surveillance Electric Vehicle',
+    context: 'Singapore Polytechnic capstone project',
+    summary:
+      'An electric vehicle that patrols the SP campus on its own, reads licence plates and alerts security to illegal parking.',
+    highlights: [
+      'Wrote the Python motor control using LiDAR data so the vehicle could patrol SP on its own.',
+      'Streamed video that reads licence plates and alerts security to illegal parking.',
+      'Added sensors for battery level, battery temperature and faults, shown on a live dashboard of every vehicle on campus; a vehicle with a fault drove itself back to the engineering workshop.',
+      'Took the electronics from a Raspberry Pi prototype to our own custom PCB.',
+      'Won the SP Engineering Show Award.',
+    ],
+    tags: ['Python', 'LiDAR', 'Raspberry Pi', 'PCB Design', '5G'],
+  },
+  {
+    slug: 'smart-vertical-farm',
+    title: 'Smart Vertical Farm (5G AIoT)',
+    context: 'Singapore Polytechnic, Assistant Technical Executive',
+    summary:
+      "A connected vertical farm whose sensor readings stream live to a dashboard on Singapore's DECADA IoT platform.",
+    highlights: [
+      "Wired sensors measuring the farm's temperature, current and surroundings to an Arduino, which packed the readings into JSON and sent them through an API to our dashboard.",
+      "Programmed the system in Java and sent the same JSON data to Singapore's DECADA IoT platform, where we built a dashboard anyone could view from anywhere.",
+    ],
+    tags: ['Arduino', 'Java', 'IoT', 'REST API', 'DECADA'],
+    image: '/projects/p1.jpg',
   },
 ];
 
-export function getProject(id: string | number): Project | undefined {
-  return projects.find((p) => String(p.id) === String(id));
+export function getProject(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
 }

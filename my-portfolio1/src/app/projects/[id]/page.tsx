@@ -1,11 +1,11 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ParticleBackground from '@/components/ParticleBackground';
+import ProjectImage from '@/components/ProjectImage';
 import { getProject, projects } from '@/data/projects';
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ id: String(p.id) }));
+  return projects.map((p) => ({ id: p.slug }));
 }
 
 export function generateMetadata({ params }: { params: { id: string } }) {
@@ -26,14 +26,26 @@ export default function ProjectDetails({ params }: { params: { id: string } }) {
           ← Back to Projects
         </Link>
 
-        <h1 className="text-4xl md:text-5xl font-bold text-white mt-6 mb-8">{project.title}</h1>
+        <p className="text-red-400 mt-6">{project.context}</p>
+        <h1 className="text-3xl md:text-5xl font-bold text-white mt-1 mb-8">{project.title}</h1>
 
         <div className="bg-black/30 backdrop-blur-sm rounded-2xl overflow-hidden shadow-xl">
-          <div className="relative h-64 md:h-96 w-full">
-            <Image src={project.image} alt={project.title} fill style={{ objectFit: 'cover' }} priority />
+          <div className="relative h-56 md:h-96 w-full">
+            <ProjectImage project={project} priority />
           </div>
           <div className="p-6 md:p-10 text-white">
-            <p className="text-lg text-gray-200 mb-6">{project.description}</p>
+            <p className="text-lg text-gray-200 mb-8">{project.summary}</p>
+
+            <h2 className="text-2xl font-bold text-red-600 mb-4">What I did</h2>
+            <ul className="space-y-3 mb-8">
+              {project.highlights.map((point) => (
+                <li key={point} className="flex gap-3 text-gray-200">
+                  <span className="mt-2 w-2 h-2 shrink-0 bg-red-600 rounded-full" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
             <h2 className="text-2xl font-bold text-red-600 mb-4">Technologies</h2>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
