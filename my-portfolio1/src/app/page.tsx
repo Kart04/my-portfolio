@@ -9,8 +9,8 @@ export default function Home() {
     <main className="relative min-h-screen">
       <ParticleBackground />
       
-      <div className="relative z-10 flex flex-col lg:flex-row h-screen px-4 lg:px-10">
-        <div className="flex flex-col justify-center w-full lg:w-1/2 pt-20 lg:pt-0">
+      <div className="relative z-10 flex flex-col-reverse lg:flex-row min-h-screen px-4 lg:px-10 pt-24 pb-12 lg:py-0 gap-10 lg:gap-0">
+        <div className="flex flex-col justify-center w-full lg:w-1/2">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
             Hi,<br />
             I&apos;m <span className="text-red-600">Rajasekaran Karthik</span><br />
@@ -36,8 +36,8 @@ export default function Home() {
           </div>
         </div>
         
-        <div className="hidden lg:flex items-center justify-center w-1/2">
-          <div className="relative w-[500px] h-[500px] rounded-3xl overflow-hidden">
+        <div className="flex items-center justify-center w-full lg:w-1/2">
+          <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[500px] lg:h-[500px] rounded-3xl overflow-hidden">
             <Image 
               src="/profile.jpg" 
               alt="Rajasekaran Karthik" 
