@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import ParticleBackground from '@/components/ParticleBackground';
-import { FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaFileDownload } from 'react-icons/fa';
 
 export default function Home() {
   return (
@@ -17,10 +17,18 @@ export default function Home() {
             NUS Computer Engineer
           </h1>
           
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact" className="bg-red-600 text-white font-medium py-3 px-8 rounded-md hover:bg-red-700 transition duration-300">
               Contact
             </Link>
+            <a
+              href="/Rajasekaran_Karthik_Resume.pdf"
+              download
+              className="inline-flex items-center gap-2 border border-red-600 text-white font-medium py-3 px-6 rounded-md hover:bg-red-600 transition duration-300"
+            >
+              <FaFileDownload aria-hidden="true" />
+              Download Resume
+            </a>
           </div>
           
           <div className="flex mt-12 space-x-6">

@@ -31,3 +31,7 @@ npm start
 ## Deploying
 
 The app lives in the `my-portfolio1/` folder. On Vercel, import the repository and set the **Root Directory** to `my-portfolio1`.
+
+## Resume PDF
+
+The "Download Resume" buttons link to `public/Rajasekaran_Karthik_Resume.pdf`. To update it, edit `resume/resume.html`, then run `node resume/build-pdf.js` (needs Playwright).
