@@ -22,7 +22,9 @@ export default function Contact() {
               </div>
               <div>
                 <h3 className="text-white font-semibold mb-1">Email</h3>
-                <p className="text-gray-300">rajasekarankarthik@gmail.com</p>
+                <a href="mailto:rajasekarankarthik02@gmail.com" className="text-gray-300 hover:text-red-500 transition duration-300 break-all">
+                  rajasekarankarthik02@gmail.com
+                </a>
               </div>
             </div>
             <div className="flex items-start space-x-4">
