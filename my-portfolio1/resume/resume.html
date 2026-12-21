@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rajasekaran Karthik – Resume</title>
+<!-- Source for public/Rajasekaran_Karthik_Resume.pdf. Regenerate with: node resume/build-pdf.js -->
+<style>
+  @page { size: A4; margin: 11mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 10.5pt; line-height: 1.25; color: #000; margin: 0; }
+  h1 { text-align: center; font-size: 17pt; letter-spacing: 1px; margin: 0 0 2px; }
+  .contact { text-align: center; margin-bottom: 8px; }
+  .contact a { color: #000; }
+  h2 { font-size: 11pt; border-bottom: 1px solid #000; margin: 10px 0 4px; padding-bottom: 1px; letter-spacing: .5px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; margin-top: 5px; }
+  .row b { font-weight: bold; }
+  .row span:last-child { white-space: nowrap; font-weight: bold; }
+  .sub { font-style: italic; }
+  ul { margin: 2px 0 0; padding-left: 18px; }
+  li { margin: 1px 0; }
+</style>
+</head>
+<body>
+  <h1>RAJASEKARAN KARTHIK</h1>
+  <div class="contact">
+    Email: e1398790@u.nus.edu | Mobile: (65) 9086 4324 |
+    <a href="http://www.linkedin.com/in/rajasekaran-karthik-contact">LinkedIn: linkedin.com/in/rajasekaran-karthik</a>
+  </div>
+
+  <h2>EDUCATION</h2>
+  <div class="row"><span><b>National University of Singapore (NUS)</b></span><span>Aug 2024 - May 2027</span></div>
+  <div class="sub">Bachelor of Engineering in Computer Engineering (Second Class Honours)</div>
+  <ul><li>NUSxHalt Semi-Finalist, Case Challenge 2025</li></ul>
+  <div class="row"><span><b>Singapore Polytechnic (SP)</b></span><span>Apr 2019 - May 2022</span></div>
+  <div class="sub">Diploma in Aerospace Electronics, GPA: 3.9/4.0</div>
+  <ul><li>Diploma with Merit, LHL Interactive Digital Media Smart Nation Award 2022, SINDA Excellence Award 2022</li></ul>
+
+  <h2>EXPERIENCE</h2>
+  <div class="row"><span><b>STATS ChipPAC Ltd</b>, Full Stack Software Engineer Intern</span><span>Jan 2026 - Jun 2026</span></div>
+  <ul>
+    <li>Built a VB.NET web app on Oracle and MySQL to replace the hardcopy approval forms passed from desk to desk in the production line while approvers now get an email and can sign off any time, even HODs working from home</li>
+    <li>Tested internally that every form saved to the database with nothing missing or in the wrong place, then deployed it to a server and ran UAT with users. Fixed critical bugs found after go-live</li>
+    <li>Designed the 8-stage approval flow, where the form changes at each stage. One stage just approves, another attaches supporting documents, another picks materials from a dropdown and stages only see the fields meant for them</li>
+    <li>Rewrote the SQL data access layer to cut the unnecessary data the old system sent with every form, so submissions now go through much faster</li>
+    <li>Added audit trails that log every form action into a constantly updated database, so approvals can be monitored</li>
+    <li>Went through code reviews with my senior manager on TortoiseGit and proposed removing the form's hard-coded limit of 8 inputs so users can add as many as they need</li>
+  </ul>
+  <div class="row"><span><b>INNOMFG Pte Ltd</b>, Test Socket Design Intern</span><span>Jun 2025 - Aug 2025</span></div>
+  <ul>
+    <li>Inspected test sockets for semiconductor packages alongside engineers, who taught me what to look out for. Flagged faulty sockets where the chip was not making proper contact</li>
+  </ul>
+  <div class="row"><span><b>Singapore Polytechnic</b>, Assistant Technical Executive</span><span>Jun 2022 - Aug 2022</span></div>
+  <ul>
+    <li>Wired sensors measuring the vertical farm's temperature, current and surroundings to an Arduino, which packed the readings into JSON and sent them through an API to our dashboard</li>
+    <li>Programmed the system in Java and sent the same JSON data to Singapore's DECADA IoT platform, where we built a dashboard anyone could view from anywhere</li>
+    <li>Led the rollout of sewer units across Singapore that tested wastewater for COVID-19, so infected clusters could be locked down; handed it over to NEA</li>
+  </ul>
+
+  <h2>TECHNICAL PROJECTS</h2>
+  <div class="row"><span><b>5-Stage Pipelined RISC-V CPU on FPGA</b></span><span>NUS CG3207</span></div>
+  <ul>
+    <li>Built a Verilog CPU at 50 MHz on a Nexys 4 FPGA with a hazard unit (forwarding, stalls, flushes), multiply/divide, CSRs and a timer interrupt. It ran our CRC-32 test 1.91x faster than a nop-padded version</li>
+  </ul>
+  <div class="row"><span><b>Tele-Operated Search-and-Rescue Robot</b></span><span>NUS CG2111A</span></div>
+  <ul>
+    <li>Mapped the area around the robot with LiDAR and drove it remotely from our computer through a simulated search-and-rescue course</li>
+    <li>Programmed the Arduino in C to read sensors and swap readings and commands with a Raspberry Pi over UART serial</li>
+  </ul>
+  <div class="row"><span><b>5G-Enabled Autonomous Surveillance Electric Vehicle</b></span><span>SP Capstone Project</span></div>
+  <ul>
+    <li>Wrote the Python motor control using LiDAR data so the vehicle could patrol SP on its own, streaming video that reads licence plates and alerts security to illegal parking</li>
+    <li>Added sensors for battery level, battery temperature and faults, shown on a live dashboard of every vehicle on campus; a vehicle with a fault drove itself back to the engineering workshop</li>
+    <li>Took the electronics from a Raspberry Pi prototype to our own custom PCB. Recognised at the SP Engineering Show</li>
+  </ul>
+
+  <h2>SKILLS AND OTHER INFORMATION</h2>
+  <ul>
+    <li><b>Embedded &amp; Hardware:</b> C, Python, Verilog, RISC-V/ARM assembly, Arduino, Raspberry Pi, FPGA, UART, PCB design</li>
+    <li><b>Software &amp; Validation:</b> VB.NET (.NET), Java, C++, C#, SQL, Git, Oracle, MySQL</li>
+  </ul>
+</body>
+</html>

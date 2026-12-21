@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rajasekaran Karthik — Portfolio
 
-## Getting Started
+Personal portfolio site built with [Next.js](https://nextjs.org) (App Router), TypeScript and Tailwind CSS.
 
-First, run the development server:
+## Pages
+
+- **Home** – intro, contact button and social links
+- **About** – background and skills overview
+- **Skills** – hardware, software and other skills with proficiency bars
+- **Projects** – project cards, each with its own details page (`/projects/[id]`)
+- **Contact** – email, phone and LinkedIn
+
+Project content lives in `src/data/projects.ts`; add an entry there (and its image in `public/projects/`) to add a project.
+
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Building
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+The site is exported as static files into `out/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploying
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The site is published to GitHub Pages at https://kart04.github.io/my-portfolio/ by `.github/workflows/deploy.yml`, which runs on every push to `main`. To check a build locally under the same path:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+NEXT_PUBLIC_BASE_PATH=/my-portfolio npm run build
+```
 
-## Deploy on Vercel
+Any file in `public/` that is referenced directly (images, the resume PDF) should go through `asset()` from `src/lib/asset.ts` so it gets the `/my-portfolio` prefix.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Resume PDF
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The "Download Resume" buttons link to `public/Rajasekaran_Karthik_Resume.pdf`. To update it, edit `resume/resume.html`, then run `node resume/build-pdf.js` (needs Playwright).
