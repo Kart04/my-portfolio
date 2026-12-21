@@ -1,6 +1,7 @@
 "use client";
 import ParticleBackground from "@/components/ParticleBackground";
 import { FaEnvelope, FaPhone, FaLinkedin, FaFileDownload } from "react-icons/fa";
+import { asset } from "@/lib/asset";
 
 export default function Contact() {
   return (
@@ -50,7 +51,7 @@ export default function Contact() {
           <div className="mt-10">
             <h3 className="text-white font-semibold mb-3">Resume</h3>
             <a
-              href="/Rajasekaran_Karthik_Resume.pdf"
+              href={asset("/Rajasekaran_Karthik_Resume.pdf")}
               download
               className="inline-flex items-center gap-2 bg-red-600 text-white font-medium py-3 px-6 rounded-md hover:bg-red-700 transition duration-300"
             >

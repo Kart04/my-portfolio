@@ -25,12 +25,19 @@ Then open http://localhost:3000.
 
 ```bash
 npm run build
-npm start
 ```
+
+The site is exported as static files into `out/`.
 
 ## Deploying
 
-The app lives in the `my-portfolio1/` folder. On Vercel, import the repository and set the **Root Directory** to `my-portfolio1`.
+The site is published to GitHub Pages at https://kart04.github.io/my-portfolio/ by `.github/workflows/deploy.yml`, which runs on every push to `main`. To check a build locally under the same path:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/my-portfolio npm run build
+```
+
+Any file in `public/` that is referenced directly (images, the resume PDF) should go through `asset()` from `src/lib/asset.ts` so it gets the `/my-portfolio` prefix.
 
 ## Resume PDF
 

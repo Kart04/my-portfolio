@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ParticleBackground from '@/components/ParticleBackground';
 import { FaLinkedin, FaGithub, FaFileDownload } from 'react-icons/fa';
+import { asset } from '@/lib/asset';
 
 export default function Home() {
   return (
@@ -22,7 +23,7 @@ export default function Home() {
               Contact
             </Link>
             <a
-              href="/Rajasekaran_Karthik_Resume.pdf"
+              href={asset('/Rajasekaran_Karthik_Resume.pdf')}
               download
               className="inline-flex items-center gap-2 border border-red-600 text-white font-medium py-3 px-6 rounded-md hover:bg-red-600 transition duration-300"
             >
@@ -47,7 +48,7 @@ export default function Home() {
         <div className="flex items-center justify-center w-full lg:w-1/2">
           <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[500px] lg:h-[500px] rounded-3xl overflow-hidden">
             <Image 
-              src="/profile.jpg" 
+              src={asset('/profile.jpg')} 
               alt="Rajasekaran Karthik" 
               fill
               style={{objectFit: "cover"}}
